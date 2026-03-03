@@ -123,12 +123,12 @@ public class Streams {
 											.collect(Collectors.partitioningBy(
 													n -> n%2==0,Collectors.toList()));
 		
-		partition.forEach((bool,list) ->{
-			System.out.println(bool);
-			list.forEach(emp -> System.out.print(emp + " "));
-			System.out.println();
-			}
-				);
+//		partition.forEach((bool,list) ->{
+//			System.out.println(bool);
+//			list.forEach(emp -> System.out.print(emp + " "));
+//			System.out.println();
+//			}
+//				);
 		
 		// Question - 5
 		/* 👉 Task:
@@ -138,6 +138,21 @@ public class Streams {
 		Map<String,Double>	AvgSalPerDep = 
 				employees.stream()
 					.collect(Collectors.groupingBy(
-							))
+							Employee::getDepartment,
+							Collectors.averagingDouble(Employee::getSalary)));
+		
+		AvgSalPerDep.forEach((dep,avgSal) -> System.out.println("dep: " + dep + " AverageSalary : " + avgSal));
+		
+		
+		// Question - 6
+		/*
+		 New Task:
+			For each department:
+			Calculate total salary
+			Calculate average salary
+			Count employees 
+		 */
+		
+		
 	}
 }
